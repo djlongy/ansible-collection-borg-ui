@@ -181,6 +181,31 @@ class TestNeedsUpdate:
         changed, _, _ = notif_mod._needs_update(NOTIF_FIXTURE, params)
         assert changed is True
 
+    def test_reads_repositories_as_returned_by_api(self):
+        # borg-ui returns ``repositories`` objects, not ``repository_ids``.
+        existing = dict(NOTIF_FIXTURE, monitor_all_repositories=False)
+        del existing["repository_ids"]
+        existing["repositories"] = [{"id": 85, "name": "b"}, {"id": 18, "name": "a"}]
+        params = dict(MATCHING_PARAMS, monitor_all_repositories=False, repository_ids=[18, 85])
+        changed, _, _ = notif_mod._needs_update(existing, params)
+        assert changed is False
+
+    def test_detects_repository_change_from_api_shape(self):
+        existing = dict(NOTIF_FIXTURE, monitor_all_repositories=False)
+        del existing["repository_ids"]
+        existing["repositories"] = [{"id": 18, "name": "a"}]
+        params = dict(MATCHING_PARAMS, monitor_all_repositories=False, repository_ids=[18, 85])
+        changed, before, after = notif_mod._needs_update(existing, params)
+        assert changed is True
+        assert before["repository_ids"] == [18]
+        assert after["repository_ids"] == [18, 85]
+
+    def test_empty_repositories_match_no_ids(self):
+        existing = dict(NOTIF_FIXTURE, repositories=[])
+        del existing["repository_ids"]
+        changed, _, _ = notif_mod._needs_update(existing, MATCHING_PARAMS)
+        assert changed is False
+
 
 # ---------------------------------------------------------------------------
 # Tests for _build_payload

@@ -357,6 +357,33 @@ def _build_payload(params):
     return payload
 
 
+def _repository_id_set(value):
+    """Return the monitored repository ids as a sorted list, or None when empty.
+
+    The request carries ``repository_ids`` (a list of ints). The API returns
+    ``repositories`` (a list of ``{"id", "name"}`` objects) and no
+    ``repository_ids``. Order carries no meaning, and an empty list means the
+    same as no list.
+    """
+    if not value:
+        return None
+    return sorted(item["id"] if isinstance(item, dict) else item for item in value)
+
+
+def _existing_value(existing, key):
+    """Read a field from the API's channel under its request name.
+
+    borg-ui returns the monitored repositories as ``repositories``, never as
+    ``repository_ids``. Reading the request name gave None, so a channel with
+    repositories looked changed on every run.
+    """
+    if key == "repository_ids":
+        if "repository_ids" in existing:
+            return _repository_id_set(existing["repository_ids"])
+        return _repository_id_set(existing.get("repositories"))
+    return existing.get(key)
+
+
 def _needs_update(existing, desired):
     """Compare existing notification state with desired state, ignoring server-managed fields.
 
@@ -368,7 +395,9 @@ def _needs_update(existing, desired):
     for key, desired_val in desired.items():
         if key in _IGNORE_FIELDS:
             continue
-        existing_val = existing.get(key)
+        existing_val = _existing_value(existing, key)
+        if key == "repository_ids":
+            desired_val = _repository_id_set(desired_val)
         if existing_val != desired_val:
             before[key] = existing_val
             after[key] = desired_val
