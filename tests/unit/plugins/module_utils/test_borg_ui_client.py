@@ -128,15 +128,6 @@ class TestBorgUIClientInit:
         c = BorgUIClient(base_url="http://localhost:8081/", token="t")
         assert c.base_url == "http://localhost:8081"
 
-    def test_insecure_creates_ssl_ctx(self):
-        import ssl
-        c = BorgUIClient(base_url="https://localhost:8081", token="t", insecure=True)
-        assert c._ssl_ctx is not None
-        assert c._ssl_ctx.verify_mode == ssl.CERT_NONE
-
-    def test_secure_ssl_ctx_is_none(self):
-        c = BorgUIClient(base_url="https://localhost:8081", token="t", insecure=False)
-        assert c._ssl_ctx is None
 
 
 # ---------------------------------------------------------------------------
@@ -342,8 +333,3 @@ class TestBorgUIClientRequests:
             kwargs["timeout"] = timeout
         c = BorgUIClient(**kwargs)
         assert c.timeout == expected
-
-    def test_insecure_with_http_url_does_not_create_ssl_ctx(self):
-        # insecure=True but URL is http:// — no SSL context should be created
-        c = BorgUIClient(base_url="http://localhost:8081", token="t", insecure=True)
-        assert c._ssl_ctx is None

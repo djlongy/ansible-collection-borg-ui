@@ -55,11 +55,6 @@ options:
         user in borg-ui (default account is C(admin)).
     type: str
     default: admin
-  insecure:
-    description:
-      - Skip TLS certificate verification. Set C(true) for self-signed certs.
-    type: bool
-    default: false
   repository:
     description:
       - The B(label) (I(name) field) of the repository to back up — B(not) a

@@ -53,11 +53,6 @@ options:
         user in borg-ui (default account is C(admin)).
     type: str
     default: admin
-  insecure:
-    description:
-      - Skip TLS certificate verification. Set C(true) for self-signed certs.
-    type: bool
-    default: false
   state:
     description:
       - C(present) — create the channel if it does not exist, or update it

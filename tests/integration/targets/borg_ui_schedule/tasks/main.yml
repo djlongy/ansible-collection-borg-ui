@@ -8,7 +8,6 @@
     secret_key: "{{ borg_ui_secret_key }}"
     name: ansible-test-schedule-001
     state: absent
-    insecure: "{{ borg_ui_insecure | default(false) }}"
 
 - name: Create test schedule
   borgui.borg_ui.borg_ui_schedule:
@@ -20,7 +19,6 @@
     description: "Ansible integration test schedule"
     repositories: "{{ borg_ui_test_repositories | default([]) }}"
     state: present
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: create_result
 
 - name: Assert schedule was created
@@ -39,7 +37,6 @@
     description: "Ansible integration test schedule"
     repositories: "{{ borg_ui_test_repositories | default([]) }}"
     state: present
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: idempotent_result
 
 - name: Assert idempotent
@@ -53,7 +50,6 @@
     secret_key: "{{ borg_ui_secret_key }}"
     name: ansible-test-schedule-001
     state: absent
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: delete_result
 
 - name: Assert schedule was deleted

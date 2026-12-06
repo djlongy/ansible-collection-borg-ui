@@ -5,7 +5,6 @@
 
 # borg-ui instance
 borg_ui_base_url: https://borgui.example.com
-borg_ui_insecure: false
 borg_ui_secret_key: ""     # set via vars or secrets manager; no_log
 borg_ui_repo_key: ""       # borg repository passphrase; no_log
 

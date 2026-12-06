@@ -58,12 +58,6 @@ options:
       - Must match an active user in borg-ui (default account is C(admin)).
     type: str
     default: admin
-  insecure:
-    description:
-      - Skip TLS certificate verification.
-      - Set to C(true) when borg-ui uses a self-signed certificate.
-    type: bool
-    default: false
   state:
     description:
       - C(present) — create the repository if it does not exist, or update it
@@ -242,7 +236,6 @@ EXAMPLES = r"""
   borgui.borg_ui.borg_ui_repository:
     base_url: https://borgui.example.com
     secret_key: "{{ lookup('community.hashi_vault.hashi_vault', 'secret/borgui:secret_key') }}"
-    insecure: false
     name: web-01           # display label shown in borg-ui UI (not a hostname)
     path: /local/web-01    # where Borg stores archives on the borg-ui host
     encryption: repokey

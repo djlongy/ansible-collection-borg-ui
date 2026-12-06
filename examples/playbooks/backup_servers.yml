@@ -47,7 +47,6 @@
     # borg-ui instance — set these for your environment
     # -----------------------------------------------------------------------
     borgui_url: https://borgui.example.com     # your borg-ui address
-    borgui_insecure: false                     # true for self-signed TLS certs
 
     # Credentials — recommended: pull from a secrets manager
     # Option A: HashiCorp Vault (community.hashi_vault collection)
@@ -107,7 +106,7 @@
         headers:
           Authorization: >-
             Bearer {{ lookup('borgui.borg_ui.borg_ui_jwt', borgui_secret_key) }}
-        validate_certs: "{{ not borgui_insecure }}"
+        validate_certs: true
         return_content: true
       register: _all_connections
       no_log: true
@@ -119,7 +118,6 @@
       borgui.borg_ui.borg_ui_repository:
         base_url: "{{ borgui_url }}"
         secret_key: "{{ borgui_secret_key }}"
-        insecure: "{{ borgui_insecure }}"
 
         name: "{{ item.name }}"
         path: "{{ item.repo_path | default('/local/' + item.name) }}"
@@ -159,7 +157,6 @@
       borgui.borg_ui.borg_ui_schedule:
         base_url: "{{ borgui_url }}"
         secret_key: "{{ borgui_secret_key }}"
-        insecure: "{{ borgui_insecure }}"
 
         name: "{{ borg_ui_schedule_name }}"
         cron_expression: "{{ borg_ui_schedule_cron }}"

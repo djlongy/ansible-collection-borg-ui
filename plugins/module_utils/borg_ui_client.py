@@ -51,25 +51,16 @@ class BorgUIClient(object):
     :param secret_key: borg-ui SECRET_KEY string.
     :param secret_key_file: Path to file containing the SECRET_KEY.
     :param username: Username to embed in the minted JWT (default: ``admin``).
-    :param insecure: If True, skip TLS certificate verification.
     :param timeout: HTTP timeout in seconds (default: 30).
     """
 
     def __init__(self, base_url, token=None, secret_key=None,
                  secret_key_file=None, username="admin",
-                 insecure=False, timeout=30):
+                 timeout=30):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         if not isinstance(self.timeout, (int, float)) or self.timeout <= 0:
             self.timeout = 30  # sensible default
-
-        # Build SSL context — only meaningful for HTTPS URLs
-        if insecure and base_url.startswith("https"):
-            self._ssl_ctx = ssl.create_default_context()
-            self._ssl_ctx.check_hostname = False
-            self._ssl_ctx.verify_mode = ssl.CERT_NONE
-        else:
-            self._ssl_ctx = None
 
         # Resolve token
         if token:
@@ -110,10 +101,10 @@ class BorgUIClient(object):
         req.get_method = lambda: method
 
         try:
-            kwargs = {"timeout": self.timeout}
-            if self._ssl_ctx is not None:
-                kwargs["context"] = self._ssl_ctx
-            resp = urlopen(req, **kwargs)
+            # Default context: verifies the chain and hostname against the system
+            # trust store (SSL_CERT_FILE adds a private CA). No way to turn it off.
+            resp = urlopen(req, timeout=self.timeout,
+                           context=ssl.create_default_context())
             raw = resp.read()
             if not raw:
                 return None

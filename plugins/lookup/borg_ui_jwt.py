@@ -58,7 +58,7 @@ EXAMPLES = r"""
       port: 22
     headers:
       Authorization: "Bearer {{ lookup('borgui.borg_ui.borg_ui_jwt', borgui_key) }}"
-    validate_certs: false
+    validate_certs: true
     status_code: [200, 201]
   no_log: true
 

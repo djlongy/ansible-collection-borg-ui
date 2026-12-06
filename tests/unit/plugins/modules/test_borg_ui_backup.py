@@ -169,7 +169,6 @@ def _backup_params(overrides=None):
         "secret_key": None,
         "secret_key_file": None,
         "username": "admin",
-        "insecure": False,
         "repository": "vault-01",
         "action": "start",
         "job_id": None,
