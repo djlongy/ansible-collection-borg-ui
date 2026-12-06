@@ -11,6 +11,7 @@ from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
 import json
+import ssl
 
 try:
     from urllib.request import urlopen, Request
@@ -102,7 +103,8 @@ class BorgUIClient(object):
         try:
             # Default context: verifies the chain and hostname against the system
             # trust store (SSL_CERT_FILE adds a private CA). No way to turn it off.
-            resp = urlopen(req, timeout=self.timeout)
+            resp = urlopen(req, timeout=self.timeout,
+                           context=ssl.create_default_context())
             raw = resp.read()
             if not raw:
                 return None
