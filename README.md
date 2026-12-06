@@ -38,6 +38,12 @@ Three methods (first non-null wins):
 
 The `secret_key` approach is recommended for automation — store the key in a secrets manager and pass it via a variable. The `borg_ui_jwt` lookup plugin can mint a token for `ansible.builtin.uri` tasks that call the API directly.
 
+## TLS
+
+Every module verifies the server certificate and hostname. There is no option to
+skip it (removed in 2.0.0). For a private CA, add it to the system trust store or
+set `SSL_CERT_FILE` on the controller.
+
 ## Plugins
 
 ### Modules
