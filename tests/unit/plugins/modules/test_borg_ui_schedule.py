@@ -245,7 +245,6 @@ def _sched_params(overrides=None):
         "secret_key": None,
         "secret_key_file": None,
         "username": "admin",
-        "insecure": False,
         "name": "nightly-mgt",
         "cron_expression": "0 2 * * *",
         "enabled": True,

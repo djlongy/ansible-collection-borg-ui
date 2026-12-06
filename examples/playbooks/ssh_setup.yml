@@ -40,7 +40,6 @@
 
   vars:
     borgui_url: https://borgui.example.com
-    borgui_insecure: false
     borgui_secret_key: >-
       {{ lookup('community.hashi_vault.hashi_vault',
                 'secret=kv/data/secret/borgui:secret_key
@@ -59,7 +58,7 @@
         headers:
           Authorization: >-
             Bearer {{ lookup('borgui.borg_ui.borg_ui_jwt', borgui_secret_key) }}
-        validate_certs: "{{ not borgui_insecure }}"
+        validate_certs: true
         return_content: true
       register: _existing_connections
       no_log: true
@@ -79,7 +78,7 @@
         headers:
           Authorization: >-
             Bearer {{ lookup('borgui.borg_ui.borg_ui_jwt', borgui_secret_key) }}
-        validate_certs: "{{ not borgui_insecure }}"
+        validate_certs: true
         status_code: [200, 201]
       loop: "{{ borg_ui_servers }}"
       loop_control:

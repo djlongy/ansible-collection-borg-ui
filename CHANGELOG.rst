@@ -4,6 +4,19 @@ borgui.borg_ui Release Notes
 
 .. contents:: Topics
 
+v2.0.0
+======
+
+Release Summary
+---------------
+
+TLS verification can no longer be turned off.
+
+Breaking Changes
+----------------
+
+- Removed the ``insecure`` option from every module and from ``BorgUIClient``. The client always verifies the server certificate and hostname against the system trust store. Trust a private CA by adding it to the store or by setting ``SSL_CERT_FILE``. Playbooks that pass ``insecure`` must drop it, because Ansible rejects unknown module parameters.
+
 v1.0.0
 ======
 

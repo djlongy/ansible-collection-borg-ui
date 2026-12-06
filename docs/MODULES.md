@@ -11,7 +11,6 @@ Manage backup repositories in borg-ui.
 | `secret_key` | str | no | | SECRET_KEY to mint JWT (no_log) |
 | `secret_key_file` | path | no | | File containing SECRET_KEY |
 | `username` | str | no | admin | JWT embed username |
-| `insecure` | bool | no | false | Skip TLS verify |
 | `name` | str | yes | | Repository name (identity key) |
 | `path` | str | no* | | Filesystem path (*required when present) |
 | `encryption` | str | no | repokey | Encryption mode |

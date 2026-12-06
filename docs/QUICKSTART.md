@@ -82,7 +82,7 @@ want to back up `/opt` from it on a nightly schedule.
           use_sftp_mode: false          # true if target is Hetzner/NAS appliance
         headers:
           Authorization: "Bearer {{ _borgui_token }}"
-        validate_certs: false
+        validate_certs: true
         status_code: [200, 201]
       no_log: true     # hides the SSH password from logs
       vars:
@@ -101,7 +101,7 @@ want to back up `/opt` from it on a nightly schedule.
         method: GET
         headers:
           Authorization: "Bearer {{ _borgui_token }}"
-        validate_certs: false
+        validate_certs: true
       vars:
         _borgui_token: "{{ lookup('borgui.borg_ui.borg_ui_jwt',
                                    borgui_key) | default('') }}"
@@ -139,7 +139,6 @@ want to back up `/opt` from it on a nightly schedule.
       borgui.borg_ui.borg_ui_repository:
         base_url: "{{ borgui_url }}"
         secret_key: "{{ borgui_key }}"
-        insecure: true
 
         name: "{{ repo_label }}"         # display label — not the hostname
         path: "{{ repo_path }}"          # where archives live on the borg-ui host
@@ -177,7 +176,6 @@ want to back up `/opt` from it on a nightly schedule.
       borgui.borg_ui.borg_ui_schedule:
         base_url: "{{ borgui_url }}"
         secret_key: "{{ borgui_key }}"
-        insecure: true
 
         name: nightly-web               # display label for this schedule
         cron_expression: "0 2 * * *"    # every day at 02:00

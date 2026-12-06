@@ -9,7 +9,6 @@
     name: ansible-test-repo-001
     state: absent
     cascade: true
-    insecure: "{{ borg_ui_insecure | default(false) }}"
 
 - name: Create test repository
   borgui.borg_ui.borg_ui_repository:
@@ -23,7 +22,6 @@
       - /tmp
     mode: partial
     state: present
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: create_result
 
 - name: Assert repository was created
@@ -44,7 +42,6 @@
       - /tmp
     mode: partial
     state: present
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: idempotent_result
 
 - name: Assert idempotent (no change)
@@ -64,7 +61,6 @@
       - /tmp
     mode: partial
     state: present
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: update_result
 
 - name: Assert update was applied
@@ -78,7 +74,6 @@
     secret_key: "{{ borg_ui_secret_key }}"
     name: ansible-test-repo-001
     state: absent
-    insecure: "{{ borg_ui_insecure | default(false) }}"
   register: delete_result
 
 - name: Assert repository was deleted

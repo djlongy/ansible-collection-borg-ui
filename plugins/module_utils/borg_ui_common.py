@@ -67,7 +67,6 @@ AUTH_ARG_SPEC = dict(
     secret_key=dict(type="str", no_log=True),
     secret_key_file=dict(type="path"),
     username=dict(type="str", default="admin"),
-    insecure=dict(type="bool", default=False),
 )
 
 COMMON_ARG_SPEC = dict(
@@ -119,7 +118,6 @@ def make_client(params):
         secret_key=params.get("secret_key"),
         secret_key_file=params.get("secret_key_file"),
         username=params.get("username", "admin"),
-        insecure=params.get("insecure", False),
     )
 
 

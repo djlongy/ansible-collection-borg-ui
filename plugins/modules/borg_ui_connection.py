@@ -57,11 +57,6 @@ options:
         I(ssh_username) for that.
     type: str
     default: admin
-  insecure:
-    description:
-      - Skip TLS certificate verification. Set C(true) for self-signed certs.
-    type: bool
-    default: false
   state:
     description:
       - C(present) — ensure the connection exists with the desired settings.
@@ -297,7 +292,6 @@ def _make_client(params):
         secret_key=params.get("secret_key"),
         secret_key_file=params.get("secret_key_file"),
         username=params.get("api_username", "admin"),
-        insecure=params.get("insecure", False),
     )
 
 
